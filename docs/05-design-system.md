@@ -13,7 +13,7 @@ Palet brief dipakai, dengan koreksi kecil karena beberapa pasangan tidak memenuh
 | Teks ungu `#8B5CF6` di kartu gelap | 3,88 | `#A78BFA` | 6,03 |
 | Teks error `#EF4444` di kartu gelap | 4,36 | `#F87171` | 5,93 |
 | Teks sekunder terang `#64748B` di `#F7F8FC` | 4,48 | `#5B6A80` | 5,18 |
-| Hijau, kuning, biru status di putih | 2,1–2,3 | `#15803D`, `#B45309`, `#0369A1` | 5,0–5,9 |
+| Hijau, kuning, biru status di putih | 2,1–2,3 | `#166534`, `#9A4408`, `#0369A1` | 5,9–7,1 |
 
 Warna asli tetap dipakai untuk ikon, grafik, dan aksen dekoratif di mode gelap.
 
@@ -23,13 +23,14 @@ Warna asli tetap dipakai untuk ikon, grafik, dan aksen dekoratif di mode gelap.
 | `bg-subtle` | `#11182B` | `#FFFFFF` |
 | `card` | `#151F35` | `#FFFFFF` |
 | `elevated` | `#1B2740` | `#FFFFFF` + bayangan |
+| `hover` | `#1B2740` | `#EEF0F6` |
 | `text` | `#F8FAFC` | `#172033` |
 | `text-secondary` | `#A7B3C8` | `#5B6A80` |
 | `text-muted` | `#8593AB` | `#5B6A80` |
 | `primary` (tombol) | `#7C3AED` | `#7C3AED` |
 | `primary-text` | `#A78BFA` | `#7C3AED` |
 | `accent` | `#38BDF8` | `#0369A1` |
-| `success` / `warning` / `error` | `#22C55E` / `#F59E0B` / `#F87171` | `#15803D` / `#B45309` / `#B91C1C` |
+| `success` / `warning` / `error` | `#22C55E` / `#F59E0B` / `#F87171` | `#166534` / `#9A4408` / `#B91C1C` |
 | `border` | putih 8% | `#E5E7EB` |
 
 Garis input memakai warna lebih tegas dari `border`, minimal 3:1. Status selalu disertai ikon atau teks, tidak hanya warna.
@@ -59,7 +60,7 @@ Beranda tidak dibuat sebagai deretan kartu seragam. Urutannya: lanjutkan belajar
 
 ## Komponen
 
-23 komponen dari brief dibuat di Fase 2, masing-masing dengan keadaan normal, hover, fokus, tekan, memuat, nonaktif, dan error bila berlaku. Halaman `/dev/komponen`, yang tidak ikut ke produksi, menampilkan semuanya untuk ditinjau dalam dua tema.
+23 komponen dari brief dibuat di Fase 2, masing-masing dengan keadaan normal, hover, fokus, tekan, memuat, nonaktif, dan error bila berlaku. Halaman `/dev/komponen` dan `/dev/kerangka/dashboard` menampilkannya untuk ditinjau. Keduanya hanya ada di mode pengembangan.
 
 ## Gerak
 

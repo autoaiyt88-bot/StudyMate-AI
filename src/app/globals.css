@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* Token warna. Kontras setiap pasangan diuji di tests/unit/contrast.test.ts. */
+:root {
+  color-scheme: dark;
+  --canvas: #0b1020;
+  --subtle: #11182b;
+  --card: #151f35;
+  --elevated: #1b2740;
+  --hover: #1b2740;
+  --fg: #f8fafc;
+  --fg-secondary: #a7b3c8;
+  --fg-muted: #8593ab;
+  --fg-disabled: #526078;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --brand: #a78bfa;
+  --brand-soft: #29264f;
+  --accent: #38bdf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #f87171;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --line: #25304a;
+  --control: #6b7a96;
+  --shadow-raised: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --motion: 1;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f7f8fc;
+  --subtle: #ffffff;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --hover: #eef0f6;
+  --fg: #172033;
+  --fg-secondary: #5b6a80;
+  --fg-muted: #5b6a80;
+  --fg-disabled: #94a3b8;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --brand: #7c3aed;
+  --brand-soft: #f1ebfe;
+  --accent: #0369a1;
+  --success: #166534;
+  --warning: #9a4408;
+  --error: #b91c1c;
+  --line: #e5e7eb;
+  --control: #7b879b;
+  --shadow-raised: 0 12px 32px -12px rgb(23 32 51 / 0.2);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-subtle: var(--subtle);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-hover: var(--hover);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --shadow-raised: var(--shadow-raised);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+
+  /* Skala tipografi: ukuran ponsel, dibesarkan di 1024px ke atas */
+  --text-hero: var(--size-hero);
+  --text-hero--line-height: 1.15;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.2;
+  --text-section: var(--size-section);
+  --text-section--line-height: 1.3;
+  --text-cardtitle: var(--size-cardtitle);
+  --text-cardtitle--line-height: 1.4;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.45;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-rise: rise 200ms ease-out;
+  --animate-modal: modal 240ms ease-out;
+  --animate-drawer-left: drawer-left 240ms ease-out;
+  --animate-drawer-bottom: drawer-bottom 240ms ease-out;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+}
+
+:root {
+  --size-hero: 2rem;
+  --size-title: 1.625rem;
+  --size-section: 1.375rem;
+  --size-cardtitle: 1rem;
+}
+@media (min-width: 1024px) {
+  :root {
+    --size-hero: 2.5rem;
+    --size-title: 2rem;
+    --size-section: 1.5rem;
+    --size-cardtitle: 1.125rem;
+  }
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+}
+
+/* --motion bernilai 0 saat pengguna meminta gerak dikurangi: hanya transparansi yang tersisa */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(8px * var(--motion))); } }
+@keyframes modal { from { opacity: 0; scale: calc(1 - 0.03 * var(--motion)); } }
+@keyframes drawer-left { from { opacity: calc(1 - var(--motion)); transform: translateX(calc(-100% * var(--motion))); } }
+@keyframes drawer-bottom { from { opacity: calc(1 - var(--motion)); transform: translateY(calc(100% * var(--motion))); } }
+@keyframes shimmer { 50% { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+  *, ::before, ::after { transition-property: color, background-color, border-color, opacity !important; }
+  .animate-spin { animation: shimmer 1.6s ease-in-out infinite; }
+}
