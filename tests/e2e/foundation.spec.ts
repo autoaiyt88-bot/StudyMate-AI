@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const widths = [360, 390, 430, 768, 1024, 1280, 1440, 1920];
-const pages = ["/", "/dev/komponen", "/dev/kerangka/dashboard"];
+const publicPages = ["/", "/fitur", "/harga", "/tentang", "/faq", "/kontak", "/privasi", "/syarat", "/masuk", "/daftar", "/lupa-sandi"];
+const pages = [...publicPages, "/dev/komponen", "/dev/kerangka/dashboard"];
 
 for (const theme of ["dark", "light"]) for (const path of pages) {
   test(`${path} ${theme}: 8 lebar layar dan aksesibilitas`, async ({ page }, info) => {
@@ -16,7 +17,7 @@ for (const theme of ["dark", "light"]) for (const path of pages) {
       await page.setViewportSize({ width, height: 900 });
       const report = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        small: [...document.querySelectorAll<HTMLElement>("button, input:not([type=file]), nav a")]
+        small: [...document.querySelectorAll<HTMLElement>("button, summary, input:not([type=file], [type=radio], [type=checkbox]), label:has([type=radio], [type=checkbox]), nav a")]
           .filter((el) => el.offsetParent && el.offsetHeight > 0 && (el.offsetHeight < 44 || el.offsetWidth < 44))
           .map((el) => el.outerHTML.slice(0, 120)),
       }));
@@ -85,4 +86,41 @@ test("unggah berkas membaca PDF dan menolak yang palsu", async ({ page }) => {
   await expect(page.getByText("Berkas ini bukan PDF yang valid.")).toBeVisible();
   await input.setInputFiles({ name: "bab1.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.7") });
   await expect(page.getByText("Berhasil diunggah")).toBeVisible();
+});
+
+test("semua tautan internal situs publik hidup dan judul halaman unik", async ({ page, request }) => {
+  const found = new Set<string>();
+  const titles = new Set<string>();
+  for (const path of publicPages) {
+    await page.goto(path);
+    titles.add(await page.title());
+    await expect(page.locator("h1")).toHaveCount(1);
+    for (const href of await page.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? "KOSONG"))) {
+      if (href.startsWith("#")) await expect(page.locator(href), `${path} ${href}`).toHaveCount(1);
+      else found.add(href);
+    }
+  }
+  expect(titles.size).toBe(publicPages.length);
+  for (const href of found) expect((await request.get(href)).status(), href).toBe(200);
+  for (const file of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/opengraph-image"]) expect((await request.get(file)).status(), file).toBe(200);
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+});
+
+test("contoh interaktif di landing page bekerja", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Kuliah", { exact: true }).click();
+  await expect(page.getByText("sebanding dengan 1/λ⁴")).toBeVisible();
+  await page.getByRole("button", { name: "Ribosom" }).click();
+  await expect(page.getByText(/^Belum tepat/)).toBeVisible();
+  await page.getByRole("button", { name: /Balik kartu/ }).click();
+  await expect(page.getByText(/^Mitosis menghasilkan/)).toBeVisible();
+});
+
+test("menu ponsel situs publik", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Buka menu" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Harga" }).click();
+  await expect(page).toHaveURL("/harga");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });

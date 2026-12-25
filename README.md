@@ -4,7 +4,7 @@
 
 Platform belajar berbasis AI untuk pelajar SMP, SMA/SMK, mahasiswa, dan pembelajar mandiri di Indonesia.
 
-**Status: Fase 2 selesai (design system dan kerangka navigasi). Belum ada fitur, login, atau AI.**
+**Status: Fase 3 selesai (situs publik). Login, formulir, fitur belajar, dan AI belum berfungsi.**
 
 | Dokumen | Isi |
 |---|---|

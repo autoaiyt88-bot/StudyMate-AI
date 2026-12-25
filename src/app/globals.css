@@ -121,6 +121,8 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  [id] { scroll-margin-top: 96px; }
   * { border-color: var(--line); }
   body {
     background: var(--canvas);
